@@ -1,0 +1,51 @@
+<?php
+/** @var \Magento\Catalog\Block\Product\View $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mirjana\BackInStock\ViewModel\ProductNotify $viewModel */
+$viewModel = $block->getData('view_model');
+$product = $block->getProduct();
+if (!$viewModel->canShow($product)) {
+    return;
+}
+$formId = 'back-in-stock-form-' . (int)$product->getId();
+?>
+<form class="back-in-stock-form" id="<?= $escaper->escapeHtmlAttr($formId) ?>"
+      action="<?= $escaper->escapeUrl($viewModel->getPostUrl()) ?>" method="post" novalidate>
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="product_id" value="<?= (int)$product->getId() ?>"/>
+    <p><strong><?= $escaper->escapeHtml(__('Notify me when this product is back in stock')) ?></strong></p>
+
+    <div data-role="fields">
+        <div class="field" data-role="email-field">
+            <label class="label" for="<?= $escaper->escapeHtmlAttr($formId) ?>-email">
+                <span><?= $escaper->escapeHtml(__('Email')) ?></span>
+            </label>
+            <div class="control">
+                <input type="email" name="email" id="<?= $escaper->escapeHtmlAttr($formId) ?>-email"
+                       class="input-text" autocomplete="email"/>
+            </div>
+        </div>
+        <p data-role="login-required" style="display: none;">
+            <a href="<?= $escaper->escapeUrl($viewModel->getLoginUrl()) ?>">
+                <?= $escaper->escapeHtml(__('Sign in to get a stock alert.')) ?>
+            </a>
+        </p>
+        <?= $block->getChildHtml('back_in_stock.recaptcha') ?>
+        <div class="actions" data-role="actions">
+            <button type="submit" class="action primary">
+                <span><?= $escaper->escapeHtml(__('Notify Me')) ?></span>
+            </button>
+        </div>
+    </div>
+    <div data-role="message" role="status" style="display: none;"></div>
+</form>
+<script type="text/x-magento-init">
+    {
+        "#<?= $escaper->escapeJs($formId) ?>": {
+            "Mirjana_BackInStock/js/notify-form": {
+                "allowGuests": <?= $viewModel->isGuestAllowed() ? 'true' : 'false' ?>,
+                "recaptchaId": "back-in-stock-recaptcha"
+            }
+        }
+    }
+</script>

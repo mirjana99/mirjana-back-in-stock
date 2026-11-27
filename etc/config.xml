@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <catalog>
+            <back_in_stock>
+                <enabled>1</enabled>
+                <allow_guests>1</allow_guests>
+                <guest_rate_limit>10</guest_rate_limit>
+                <max_per_email>20</max_per_email>
+                <cleanup_days>90</cleanup_days>
+                <pending_lifetime_days>365</pending_lifetime_days>
+                <email_identity>general</email_identity>
+                <email_template>catalog_back_in_stock_email_template</email_template>
+            </back_in_stock>
+        </catalog>
+        <recaptcha_frontend>
+            <type_for>
+                <back_in_stock_subscribe/>
+            </type_for>
+        </recaptcha_frontend>
+    </default>
+</config>

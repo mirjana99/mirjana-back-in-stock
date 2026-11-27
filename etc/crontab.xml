@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="mirjana_back_in_stock">
+        <job name="mirjana_back_in_stock_send_alerts" instance="Mirjana\BackInStock\Cron\SendAlerts" method="execute">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+        <job name="mirjana_back_in_stock_cleanup" instance="Mirjana\BackInStock\Cron\Cleanup" method="execute">
+            <schedule>17 3 * * *</schedule>
+        </job>
+    </group>
+</config>

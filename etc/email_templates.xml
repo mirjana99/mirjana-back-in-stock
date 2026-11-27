@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="catalog_back_in_stock_email_template"
+              label="Back In Stock Alert"
+              file="back_in_stock.html"
+              type="html"
+              module="Mirjana_BackInStock"
+              area="frontend"/>
+</config>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Mirjana_BackInStock::subscriptions"
+             title="Back In Stock Alerts"
+             translate="title"
+             module="Mirjana_BackInStock"
+             sortOrder="100"
+             parent="Magento_Catalog::inventory"
+             action="backinstock/subscription/index"
+             resource="Mirjana_BackInStock::subscriptions"/>
+    </menu>
+</config>

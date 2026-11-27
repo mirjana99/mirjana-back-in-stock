@@ -1,0 +1,45 @@
+<!--@subject {{trans "%product_name is back in stock" product_name=$product_name}} @-->
+<!--@vars {
+"var product_name":"Product Name",
+"var product_url":"Product URL",
+"var product_image_url":"Product Image URL",
+"var store.frontend_name":"Store Name"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<table style="width: 100%;">
+    <tr>
+        <td style="padding-bottom: 20px;">
+            <h1 style="font-size: 24px; margin: 0 0 10px;">{{trans "Good news, it's back!"}}</h1>
+            <p style="margin: 0;">
+                {{trans "The product you asked us to watch is available again at %store_name." store_name=$store.frontend_name}}
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td style="border: 1px solid #e5e5e5; border-radius: 6px; padding: 24px; text-align: center;">
+            <a href="{{var product_url}}">
+                <img src="{{var product_image_url}}" alt="{{var product_name}}" width="240"
+                     style="max-width: 240px; width: 100%; height: auto; border: 0;"/>
+            </a>
+            <p style="font-size: 18px; font-weight: 600; margin: 16px 0 20px;">{{var product_name}}</p>
+            <a href="{{var product_url}}"
+               style="display: inline-block; background: #1979c3; color: #ffffff; font-weight: 600;
+                      text-decoration: none; padding: 12px 28px; border-radius: 4px;">
+                {{trans "Shop now"}}
+            </a>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding-top: 20px; font-size: 13px; color: #666666;">
+            <p style="margin: 0 0 8px;">{{trans "Stock can run out quickly, so we recommend ordering soon."}}</p>
+            <p style="margin: 0;">
+                {{trans "You received this email because you signed up for a stock alert at %store_name." store_name=$store.frontend_name}}
+                {{trans "This is a one-time notification, you won't receive more emails about this product."}}
+            </p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

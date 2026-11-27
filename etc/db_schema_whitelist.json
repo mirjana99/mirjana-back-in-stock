@@ -1,0 +1,28 @@
+{
+    "mirjana_back_in_stock": {
+        "column": {
+            "subscription_id": true,
+            "product_id": true,
+            "customer_id": true,
+            "email": true,
+            "store_id": true,
+            "website_id": true,
+            "status": true,
+            "token": true,
+            "created_at": true,
+            "notified_at": true,
+            "attempts": true
+        },
+        "index": {
+            "MIRJANA_BACK_IN_STOCK_STATUS_PRODUCT_ID_WEBSITE_ID": true,
+            "MIRJANA_BACK_IN_STOCK_EMAIL": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MIRJANA_BACK_IN_STOCK_TOKEN": true,
+            "MIRJANA_BACK_IN_STOCK_PRODUCT_ID_CATALOG_PRODUCT_ENTITY_ENTITY_ID": true,
+            "MIRJANA_BACK_IN_STOCK_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID": true,
+            "MIRJANA_BACK_IN_STOCK_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}

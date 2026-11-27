@@ -1,0 +1,67 @@
+type Query {
+    customerBackInStockSubscriptions(
+        pageSize: Int = 20 @doc(description: "Number of items per page.")
+        currentPage: Int = 1 @doc(description: "Page number, starting at 1.")
+    ): BackInStockSubscriptions
+        @resolver(class: "Mirjana\\BackInStock\\Model\\Resolver\\CustomerSubscriptions")
+        @doc(description: "Back in stock subscriptions of the logged-in customer.")
+        @cache(cacheable: false)
+
+    backInStockStatus(
+        skus: [String!]! @doc(description: "Up to 50 SKUs, e.g. the products on the current page.")
+    ): [BackInStockSkuStatus]!
+        @resolver(class: "Mirjana\\BackInStock\\Model\\Resolver\\BackInStockStatus")
+        @doc(description: "Whether the logged-in customer has a pending alert for each SKU. Always false for guests. Kept off ProductInterface because product responses are cached and shared between customers.")
+        @cache(cacheable: false)
+}
+
+type Mutation {
+    subscribeBackInStock(input: SubscribeBackInStockInput!): BackInStockSubscription
+        @resolver(class: "Mirjana\\BackInStock\\Model\\Resolver\\Subscribe")
+        @doc(description: "Subscribe to an email alert when an out-of-stock product is available again.")
+
+    unsubscribeBackInStock(input: UnsubscribeBackInStockInput!): Boolean
+        @resolver(class: "Mirjana\\BackInStock\\Model\\Resolver\\Unsubscribe")
+        @doc(description: "Remove a subscription by id (logged-in customer) or by token (guest).")
+}
+
+input SubscribeBackInStockInput {
+    sku: String! @doc(description: "SKU of a simple or virtual product.")
+    email: String @doc(description: "Required for guests. Ignored for logged-in customers.")
+}
+
+input UnsubscribeBackInStockInput {
+    id: Int @doc(description: "Subscription id. Requires a customer token.")
+    token: String @doc(description: "Guest subscription token. Reserved for a future confirmation email.")
+}
+
+type BackInStockSubscription {
+    id: Int!
+    sku: String
+    product_name: String
+    email: String!
+    status: BackInStockStatus!
+    created_at: String
+    notified_at: String
+}
+
+type BackInStockSkuStatus {
+    sku: String!
+    subscribed: Boolean!
+}
+
+type BackInStockSubscriptions {
+    items: [BackInStockSubscription]!
+    total_count: Int!
+    page_info: SearchResultPageInfo
+}
+
+enum BackInStockStatus {
+    PENDING
+    NOTIFIED
+    FAILED @doc(description: "The email could not be sent after several attempts.")
+}
+
+enum ReCaptchaFormEnum {
+    BACK_IN_STOCK_SUBSCRIBE
+}

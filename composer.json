@@ -1,0 +1,40 @@
+{
+    "name": "mirjana/module-back-in-stock",
+    "description": "Back in stock email alerts for Magento 2 with a GraphQL API, Luma form and admin grid.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "keywords": [
+        "magento",
+        "magento2",
+        "graphql",
+        "back-in-stock",
+        "stock-alert"
+    ],
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0",
+        "magento/framework": "^103.0",
+        "magento/module-authorization": "*",
+        "magento/module-backend": "*",
+        "magento/module-catalog": "*",
+        "magento/module-catalog-inventory": "*",
+        "magento/module-customer": "*",
+        "magento/module-graph-ql": "*",
+        "magento/module-re-captcha-frontend-ui": "*",
+        "magento/module-re-captcha-ui": "*",
+        "magento/module-re-captcha-validation-api": "*",
+        "magento/module-re-captcha-webapi-api": "*",
+        "magento/module-store": "*",
+        "magento/module-ui": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Mirjana\\BackInStock\\": ""
+        }
+    }
+}

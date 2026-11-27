@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Mirjana\BackInStock\Api\Data\SubscriptionInterface"
+                type="Mirjana\BackInStock\Model\Subscription"/>
+    <preference for="Mirjana\BackInStock\Api\Data\SubscriptionSearchResultsInterface"
+                type="Mirjana\BackInStock\Model\SubscriptionSearchResults"/>
+    <preference for="Mirjana\BackInStock\Api\SubscriptionRepositoryInterface"
+                type="Mirjana\BackInStock\Model\SubscriptionRepository"/>
+    <preference for="Mirjana\BackInStock\Api\SubscriptionManagementInterface"
+                type="Mirjana\BackInStock\Model\SubscriptionManagement"/>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="mirjana_back_in_stock_listing_data_source" xsi:type="string">Mirjana\BackInStock\Model\ResourceModel\Subscription\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Mirjana\BackInStock\Model\ResourceModel\Subscription\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">mirjana_back_in_stock</argument>
+            <argument name="resourceModel" xsi:type="string">Mirjana\BackInStock\Model\ResourceModel\Subscription</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\ReCaptchaWebapiApi\Model\CompositeWebapiValidationConfigProvider">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="mirjana_back_in_stock" xsi:type="object">Mirjana\BackInStock\Model\ReCaptcha\WebapiConfigProvider</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
